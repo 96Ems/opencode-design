@@ -19,8 +19,8 @@ actually changes the output: the design knowledge and the verification loop.
 | 11 craft rulebooks | typography (+ hierarchy, editorial), colour, anti-AI-slop, state coverage, animation discipline, accessibility, RTL/bidi, form validation, laws of UX |
 | 152 design systems | `DESIGN.md` + `tokens.css` for Linear, Stripe, Vercel, Notion, Apple, Claude, Raycast, Supabase, editorial, brutalist, glassmorphism, mission-control, trading-terminal… |
 | 5 directions | A concrete palette + font stack + layout posture when there is no brand |
-| 4 tools | `design_craft`, `design_system`, `design_lint`, `design_preview` |
-| 5 commands | `/design`, `/critique`, `/redesign`, `/slides`, `/ds` |
+| 11 tools | `design_craft`, `design_system`, `design_lint`, `design_preview`, `design_audit`, `design_diff`, `design_tokens`, `design_brand`, `design_assets`, `design_canvas`, `design_memory` |
+| 10 commands | `/design`, `/critique`, `/redesign`, `/slides`, `/ds`, `/audit`, `/diff`, `/remember`, `/canvas`, `/brand` |
 
 Skills carry the craft sections their frontmatter opts into, so a skill that
 only needs typography does not pay for colour and motion tokens.
@@ -115,10 +115,26 @@ OD_SRC=/tmp/open-design node scripts/sync-content.mjs
 The sync script regenerates `content/skills-index.json` and
 `content/design-systems-index.json` from frontmatter and manifests.
 
+## Project memory (self-improving)
+
+The plugin keeps a .design/memory.json per workspace.
+
+- `design_memory list|add|forget|set|clear` (or `/remember <rule>`).
+- `design_audit` scores a page and returns fixes. `design_diff` pixel-diffs two revisions.
+
+## Evaluation
+
+```bash
+npm test          # 9 unit tests (lint, tokens, memory, diff)
+npm run eval      # lint fixtures with expected P0 counts
+npm run typecheck
+```
+
 ## Limits
 
 - The linter is a focused port, not byte-for-byte parity with OpenDesign's.
 - `design_preview` captures one viewport; pass a taller `height` for long pages.
+- The canvas is a contact sheet, not a direct-manipulation editor.
 - Design-system packages ship prose + tokens, not the original `components.html`
   fixtures, to keep the plugin small.
 - Brand names in `content/design-systems/` identify the reference each package

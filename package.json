@@ -1,6 +1,6 @@
 {
   "name": "opencode-design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design agent, craft rulebooks, brand systems, artifact linting and rendered previews for OpenCode \u2014 ported from OpenDesign.",
   "type": "module",
   "license": "Apache-2.0",
