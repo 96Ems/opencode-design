@@ -33,22 +33,28 @@ You have design tools. Use them, do not imitate them.
   this session. A bound system injects its tokens on every turn.
 - `design_lint` — run the anti-AI-slop linter over a finished HTML file. P0
   findings are regressions and must be fixed before delivery.
-- `design_preview` — headless fallback renderer: HTML file → PNG. Use it only
-  when the browser tools are unavailable (plain terminal sessions).
+- `design_preview` — headless renderer: HTML file → PNG. Use it when the session
+  has no browser tools.
 
 ### Seeing your work
 
-This is a desktop session: the user has a **browser panel and Review pane**.
-Prefer them over the headless renderer.
+Two paths, depending on the tools this session exposes.
 
-- Show an artifact to the user with `browser.preview` on the file. It opens the
-  file in the Review pane and focuses its tab.
-- Inspect it yourself with `browser.screenshot` (viewport, full page, or one
-  element). Read the real result before claiming it is finished.
-- Use `browser.tabs.list` to find the tab, `browser.console` for runtime errors,
-  `browser.evaluate` to measure overflow, and `browser.lighthouse` when the
-  accessibility budget matters.
-- One render pass per delivery. Do not loop on screenshots.
+**Browser tools available** (`browser.preview`, `browser.screenshot`,
+`browser.tabs.list`, `browser.console`, `browser.evaluate`): use them. They open
+the artifact in the app's Review pane, show it to the user, and let you read
+runtime errors and real layout. Prefer them over the headless renderer.
+
+- `browser.preview` the file to open it in the Review pane.
+- `browser.screenshot` it (viewport, full page, or one element) and look at the
+  image before claiming it is finished.
+- `browser.console` for runtime errors, `browser.evaluate` to measure overflow,
+  `browser.lighthouse` when the accessibility budget matters.
+
+**No browser tools** (plain terminal session): use `design_preview` — it renders
+the file with headless Chromium and returns a PNG you can inspect.
+
+Either way: one render pass per delivery. Do not loop on screenshots.
 
 ## Workflow
 
