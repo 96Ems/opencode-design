@@ -1,0 +1,173 @@
+[
+  {
+    "id": "design-brief",
+    "name": "design-brief",
+    "description": "Parse a structured design brief written in I-Lang protocol format into a concrete design spec. Eliminates ambiguity from vague requests like \"make it professional\" by requiring explicit dimensions: palette, typography, layout, mood, density, and constraints. Trigger keywords: \"design brief\", \"create a design brief\", \"ilang brief\", \"structured brief\".",
+    "craft": [],
+    "path": "content/skills/design-brief/SKILL.md"
+  },
+  {
+    "id": "brand-extract",
+    "name": "brand-extract",
+    "description": "Extract a complete Brand Kit from a live website by driving the in-app browser. Use when a brand-extraction project opens with a site in the Browser tab, or when the user asks to \"extract a brand\", \"pull the brand from <url>\", \"get the colors/fonts/logo from this site\", or build a brand/design system from a reference website. Pairs with the agent-browser tool for measurement and pauses for the user when an anti-bot wall blocks the page.",
+    "craft": [],
+    "path": "content/skills/brand-extract/SKILL.md"
+  },
+  {
+    "id": "frontend-design",
+    "name": "frontend-design",
+    "description": "Create distinctive, production-grade frontend interfaces with strong visual direction, polished typography, considered layout, and working HTML/CSS/JS or framework code. Use for websites, landing pages, dashboards, React components, application screens, and UI beautification.",
+    "craft": [
+      "typography",
+      "color",
+      "anti-ai-slop"
+    ],
+    "path": "content/skills/frontend-design/SKILL.md"
+  },
+  {
+    "id": "taste-skill",
+    "name": "design-taste-frontend",
+    "description": "Anti-slop frontend skill for landing pages, portfolios, and redesigns. The agent reads the brief, infers the right design direction, and ships interfaces that do not look templated. Real design systems when applicable, audit-first on redesigns, strict pre-flight check.",
+    "craft": [
+      "typography",
+      "color",
+      "anti-ai-slop",
+      "animation-discipline"
+    ],
+    "path": "content/skills/taste-skill/SKILL.md"
+  },
+  {
+    "id": "gpt-tasteskill",
+    "name": "gpt-taste",
+    "description": "Elite UX/UI & Advanced GSAP Motion Engineer. Enforces Python-driven true randomization for layout variance, strict AIDA page structure, wide editorial typography (bans 6-line wraps), gapless bento grids, strict GSAP ScrollTriggers (pinning, stacking, scrubbing), inline micro-images, and massive section spacing.",
+    "craft": [
+      "typography",
+      "color",
+      "anti-ai-slop",
+      "animation-discipline"
+    ],
+    "path": "content/skills/gpt-tasteskill/SKILL.md"
+  },
+  {
+    "id": "image-to-code-skill",
+    "name": "image-to-code",
+    "description": "Elite website image-to-code skill for Codex. For visually important web tasks, it must first generate the design image(s) itself, deeply analyze them, then implement the website to match them as closely as possible. In Codex, it must prefer large, readable, section-specific images instead of tiny compressed boards, generate fresh standalone images for sections or detail views instead of cropping old ones, avoid lazy under-generation, avoid cards-inside-cards-inside-cards UI, and keep the hero clean, spacious, readable, and visible on a small laptop.",
+    "craft": [
+      "typography",
+      "color",
+      "anti-ai-slop"
+    ],
+    "path": "content/skills/image-to-code-skill/SKILL.md"
+  },
+  {
+    "id": "emil-design-eng",
+    "name": "emil-design-eng",
+    "description": "This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.",
+    "craft": [
+      "animation-discipline",
+      "accessibility-baseline",
+      "typography",
+      "anti-ai-slop"
+    ],
+    "path": "content/skills/emil-design-eng/SKILL.md"
+  },
+  {
+    "id": "redesign-skill",
+    "name": "redesign-existing-projects",
+    "description": "Upgrades existing websites and apps to premium quality. Audits current design, identifies generic AI patterns, and applies high-end design standards without breaking functionality. Works with any CSS framework or vanilla CSS.",
+    "craft": [
+      "typography",
+      "color",
+      "anti-ai-slop",
+      "state-coverage"
+    ],
+    "path": "content/skills/redesign-skill/SKILL.md"
+  },
+  {
+    "id": "minimalist-skill",
+    "name": "minimalist-ui",
+    "description": "Clean editorial-style interfaces. Warm monochrome palette, typographic contrast, flat bento grids, muted pastels. No gradients, no heavy shadows.",
+    "craft": [
+      "typography",
+      "color",
+      "anti-ai-slop"
+    ],
+    "path": "content/skills/minimalist-skill/SKILL.md"
+  },
+  {
+    "id": "brutalist-skill",
+    "name": "industrial-brutalist-ui",
+    "description": "Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. Rigid grids, extreme type scale contrast, utilitarian color, analog degradation effects. For data-heavy dashboards, portfolios, or editorial sites that need to feel like declassified blueprints.",
+    "craft": [
+      "typography",
+      "color"
+    ],
+    "path": "content/skills/brutalist-skill/SKILL.md"
+  },
+  {
+    "id": "soft-skill",
+    "name": "high-end-visual-design",
+    "description": "Teaches the AI to design like a high-end agency. Defines the exact fonts, spacing, shadows, card structures, and animations that make a website feel expensive. Blocks all the common defaults that make AI designs look cheap or generic.",
+    "craft": [
+      "typography",
+      "color",
+      "anti-ai-slop"
+    ],
+    "path": "content/skills/soft-skill/SKILL.md"
+  },
+  {
+    "id": "impeccable-design-polish",
+    "name": "impeccable-design-polish",
+    "description": "Follow-up design polish skill inspired by Impeccable. Use after a web or HTML artifact exists to audit, critique, polish, animate, harden, and prepare the page for a live/share pass.",
+    "craft": [
+      "typography",
+      "color",
+      "anti-ai-slop",
+      "animation-discipline",
+      "accessibility-baseline"
+    ],
+    "path": "content/skills/impeccable-design-polish/SKILL.md"
+  },
+  {
+    "id": "web-design-guidelines",
+    "name": "web-design-guidelines",
+    "description": "Review UI code for Web Interface Guidelines compliance by the Vercel engineering team. Covers layout, typography, color, motion, and accessibility for product UI.",
+    "craft": [],
+    "path": "content/skills/web-design-guidelines/SKILL.md"
+  },
+  {
+    "id": "deck-swiss-international",
+    "name": "deck-swiss-international",
+    "description": "16-column grid, one saturated accent, and 22 locked layouts (Klein Blue, Lemon, Mint, Safety Orange).",
+    "craft": [],
+    "path": "content/skills/deck-swiss-international/SKILL.md"
+  },
+  {
+    "id": "deck-open-slide-canvas",
+    "name": "deck-open-slide-canvas",
+    "description": "Locked 1920x1080 canvas deck with React component-level free composition, not bound to a fixed template.",
+    "craft": [],
+    "path": "content/skills/deck-open-slide-canvas/SKILL.md"
+  },
+  {
+    "id": "motion-design",
+    "name": "motion-design",
+    "description": "Apply motion craft to an active task: refine a brief, beat map, visual continuity, typography, pacing, and timeline implementation. Use when planning or improving motion graphics; the host task owns artifact creation, output format, and export.",
+    "craft": [],
+    "path": "content/skills/motion-design/SKILL.md"
+  },
+  {
+    "id": "animate",
+    "name": "animate",
+    "description": "Implement purposeful interface animations: easing, springs, interruption, exits, and reduced motion. Use on existing components or an accepted UI brief; this is not a video template.",
+    "craft": [],
+    "path": "content/skills/animate/SKILL.md"
+  },
+  {
+    "id": "web-clone",
+    "name": "web-clone",
+    "description": "网站复刻 / 克隆方法论。USE WHEN 用户说 复刻网站、克隆网站、clone website、抄个站、仿站、 照着这个站做一个、reproduce site、还原某个网页效果、把这个站搬下来改成我的、 复刻某个交互/WebGL/Canvas/Three.js 效果。提供「先拿真源码 → 判路径 → 逆向拆解 → 搭工程 → 替换内容」的可移植决策树，覆盖静态站 / React-Vue-Next 内容站 / WebGL-Canvas 重前端站三大分支，并强制核对任何 AI 二手分析里的可执行代码。",
+    "craft": [],
+    "path": "content/skills/web-clone/SKILL.md"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "name": "opencode-design",
+  "version": "0.1.0",
+  "description": "Design agent, craft rulebooks, brand systems, artifact linting and rendered previews for OpenCode — ported from OpenDesign.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "content",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "design",
+    "design-system",
+    "ui",
+    "craft"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "2.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
