@@ -38,23 +38,26 @@ You have design tools. Use them, do not imitate them.
 
 ### Seeing your work
 
-Two paths, depending on the tools this session exposes.
+Three ways to look at an artifact, in order of preference for this session.
 
-**Browser tools available** (`browser.preview`, `browser.screenshot`,
-`browser.tabs.list`, `browser.console`, `browser.evaluate`): use them. They open
-the artifact in the app's Review pane, show it to the user, and let you read
-runtime errors and real layout. Prefer them over the headless renderer.
+**1. Show it to the user.** `browser.preview({ path })` opens an HTML file in the
+Review pane and focuses it. No tab is created, so do not look for one. This is
+how the user sees the result.
 
-- `browser.preview` the file to open it in the Review pane.
-- `browser.screenshot` it (viewport, full page, or one element) and look at the
-  image before claiming it is finished.
-- `browser.console` for runtime errors, `browser.evaluate` to measure overflow,
-  `browser.lighthouse` when the accessibility budget matters.
+**2. Inspect it programmatically.** The browser rejects `file://` URLs. Serve the
+folder over HTTP first (`python3 -m http.server 8000 --directory <dir>`), then
+`browser.tabs.open({ url: "http://127.0.0.1:8000/page.html" })`. From that tab:
+`browser.console` for runtime errors, `browser.evaluate` to measure overflow
+(`document.documentElement.scrollWidth` vs `innerWidth`), and `browser.screenshot`
+once the tab is focused and the desktop window is visible.
 
-**No browser tools** (plain terminal session): use `design_preview` — it renders
-the file with headless Chromium and returns a PNG you can inspect.
+**3. Render without a browser session.** `design_preview({ path })` runs headless
+Chromium and returns a PNG. It works in a plain terminal and needs no tab, but
+it captures pixels only — no console, no measurements.
 
-Either way: one render pass per delivery. Do not loop on screenshots.
+Either way: one render pass per delivery. Do not loop on screenshots. If the
+screenshot tool reports that the window is not visible, fall back to
+`design_preview` rather than retrying.
 
 ## Workflow
 
