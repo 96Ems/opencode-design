@@ -1,5 +1,6 @@
 import { DESIGN_SYSTEMS, findDesignSystem, readDesignSystem } from "./content.js"
 import { getBinding, type PluginContext } from "./tools.js"
+import { addMemory } from "./memory.js"
 
 const DESIGN_BRIEF = (brief: string) =>
   [
@@ -12,7 +13,8 @@ const DESIGN_BRIEF = (brief: string) =>
     "1. Clarify only if a missing answer would materially change the deliverable (max 3 questions, one question call).",
     "2. Lock the visual direction: use a bound design system, a brand source in the repo, or pick from design_craft('directions').",
     "3. Plan briefly, then build the artifact as a real file.",
-    "4. Before delivery: design_lint the file, fix every P0, then design_preview once and inspect it.",
+    "4. Before delivery: design_lint the file (fix P0), design_audit it (aim for >= 85), then design_preview once.",
+    "5. On refinement: design_diff against the previous revision; honour project memory (design_memory list).",
   ].join("\n")
 
 const CRITIQUE = (target: string) =>
@@ -195,5 +197,53 @@ export async function registerCommands(ctx: PluginContext) {
         await ctx.session.synthetic({ sessionID, text: "Unknown /ds action: " + action + "\n\n" + DS_USAGE })
       },
     })
+    editor.add({
+      name: "audit",
+      description: "Audit an artifact: accessibility (axe), contrast, overflow, tap targets, heading order",
+      execute: async ({ sessionID, prompt, delivery }: any) => {
+        await ctx.session.switchAgent({ sessionID, agent: "design" })
+        await ctx.session.prompt({ ...prompt, sessionID, text: "Audit task.\n\nTarget: " + (prompt.text?.trim() || "the most recently created or modified HTML artifact") + "\n\nRun design_audit on it, then design_lint. Report the score and the top fixes with selectors. Do not edit unless asked.", delivery })
+      },
+    })
+
+    editor.add({
+      name: "diff",
+      description: "Pixel-diff two revisions of an artifact (or working tree vs HEAD)",
+      execute: async ({ sessionID, prompt, delivery }: any) => {
+        await ctx.session.switchAgent({ sessionID, agent: "design" })
+        await ctx.session.prompt({ ...prompt, sessionID, text: "Diff task.\n\n" + (prompt.text?.trim() || "Diff the most recently modified HTML file against HEAD using design_diff with base='HEAD'.") + "\n\nSummarise what changed, what regressed, and what improved.", delivery })
+      },
+    })
+
+    editor.add({
+      name: "remember",
+      description: "Store a durable design rule/decision/preference in project memory",
+      execute: async ({ sessionID, prompt }: any) => {
+        const t = (prompt.text ?? "").trim()
+        if (!t) { await ctx.session.synthetic({ sessionID, text: "Usage: /remember <rule or decision>" }); return }
+        const kind = /^decide|decision/i.test(t) ? "decision" : /^reject|avoid/i.test(t) ? "rejected" : "rule"
+        const rule = addMemory(kind as any, t)
+        await ctx.session.synthetic({ sessionID, text: "Remembered (" + rule.id + "): " + rule.text })
+      },
+    })
+
+    editor.add({
+      name: "canvas",
+      description: "Build a contact sheet of HTML artifacts for side-by-side review",
+      execute: async ({ sessionID, prompt, delivery }: any) => {
+        await ctx.session.switchAgent({ sessionID, agent: "design" })
+        await ctx.session.prompt({ ...prompt, sessionID, text: "Canvas task.\n\n" + (prompt.text?.trim() || "Build a canvas of all HTML files in the workspace with design_canvas, then open it with browser.preview.") + "\n\nReport the frame count and path.", delivery })
+      },
+    })
+
+    editor.add({
+      name: "brand",
+      description: "Extract a brand system from a URL into .design/brand.json + brand-tokens.css",
+      execute: async ({ sessionID, prompt, delivery }: any) => {
+        await ctx.session.switchAgent({ sessionID, agent: "design" })
+        await ctx.session.prompt({ ...prompt, sessionID, text: "Brand extraction task.\n\n" + (prompt.text?.trim() || "Ask the user for the URL, then run design_brand and summarise the palette, fonts, and radii.") + "\n\nSummarise the palette, fonts, and radii found.", delivery })
+      },
+    })
+
   })
 }

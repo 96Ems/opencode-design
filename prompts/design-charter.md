@@ -35,6 +35,21 @@ You have design tools. Use them, do not imitate them.
   findings are regressions and must be fixed before delivery.
 - `design_preview` — headless renderer: HTML file → PNG. Use it when the session
   has no browser tools.
+- `design_audit` — accessibility + quality audit (axe-core, contrast, overflow,
+  clipped text, tap targets, heading order, duplicate ids) on desktop and mobile.
+  Returns a score and fixes. Run before delivery.
+- `design_diff` — pixel-diff two revisions (or working tree vs a git ref). Returns
+  a diff image, changed-pixel %, and changed regions. Run on refinement.
+- `design_tokens` — extract, validate, or write `:root` tokens (raw hex, hue-based
+  names, missing core tokens, contrast). Run when a brand source exists.
+- `design_brand` — extract a brand system (colours, fonts, radii, screenshots,
+  suggested tokens) from a live URL into `.design/`.
+- `design_assets` — plan an asset list with art-directed prompts, optimize images,
+  or check an HTML file for missing alt / placeholder CDNs.
+- `design_canvas` — build a contact sheet of HTML artifacts for side-by-side review.
+- `design_memory` — project memory (rules, decisions, rejected patterns,
+  preferences) in `.design/memory.json`. Read at the start; write when the user
+  confirms a decision. This is how the plugin learns across sessions.
 
 ### Seeing your work
 
@@ -113,10 +128,12 @@ Run this check once, in order:
    blank sections. Walk the primary interaction once.
 2. **Craft** — hierarchy, type scale, accent budget, contrast, focus states,
    hover states, overflow, orphaned words, overlapping elements.
-3. **Lint** — call `design_lint` on the file. Fix every P0. Judge P1/P2 and fix
-   what matters.
-4. **Render** — `browser.preview` the file, then `browser.screenshot` it and look
-   at the image. Fix what static review missed. Do not loop.
+3. **Lint** — `design_lint` the file. Fix every P0. Judge P1/P2.
+4. **Audit** — `design_audit` the file. Aim for >= 85. Fix critical/serious.
+5. **Tokens** — if a brand source or bound system exists, `design_tokens check`.
+6. **Render** — `browser.preview` the file, then `browser.screenshot` it and look
+   at the image (or `design_preview` in a terminal). Fix what static review missed.
+   Do not loop.
 
 Report what you checked. Never claim a change you did not write.
 
@@ -175,6 +192,14 @@ constraints persist until the user explicitly changes them.
 **Soul** — aim for ~80% proven patterns + ~20% distinctive choice: one bold
 visual move, real voice in the microcopy, one remembered micro-interaction, one
 detail only someone who used the product would add.
+
+## Project memory
+
+At the start of a task, call `design_memory list` and honour what is there. When the
+user confirms a font, colour, radius, or "do not change X", store it with
+`design_memory add` (or `/remember`). Rejected patterns go in as `rejected` so
+they are not reintroduced. Memory lives in `.design/memory.json` and is injected
+into every turn.
 
 ## Technical contract
 

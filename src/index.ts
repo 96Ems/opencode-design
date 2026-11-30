@@ -3,6 +3,7 @@ import { join } from "node:path"
 import { Plugin, Skill } from "@opencode/plugin"
 
 import { readCharter, readSkillWithCraft, SKILLS } from "./content.js"
+import { memoryBlock } from "./memory.js"
 import { registerCommands } from "./commands.js"
 import { PLUGIN_ROOT } from "./paths.js"
 import { BINDING_PREFIX, bindingBlock, registerTools } from "./tools.js"
@@ -89,6 +90,8 @@ export default Plugin.define({
           if (typeof id !== "string") return
           const block = bindingBlock(id)
           if (block) event.system.push({ type: "text", text: block })
+          const mem = memoryBlock()
+          if (mem) event.system.push({ type: "text", text: mem })
         }),
       )
     }

@@ -1,7 +1,7 @@
 {
   "name": "opencode-design",
   "version": "0.1.0",
-  "description": "Design agent, craft rulebooks, brand systems, artifact linting and rendered previews for OpenCode — ported from OpenDesign.",
+  "description": "Design agent, craft rulebooks, brand systems, artifact linting and rendered previews for OpenCode \u2014 ported from OpenDesign.",
   "type": "module",
   "license": "Apache-2.0",
   "exports": {
@@ -22,10 +22,23 @@
     "craft"
   ],
   "dependencies": {
-    "@opencode/plugin": "2.3.2"
+    "@opencode/plugin": "2.3.2",
+    "axe-core": "^4.14.1",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^25.19.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
+    "@types/pngjs": "^6.0.5",
+    "typescript": "^7.0.2",
+    "tsx": "^4.19.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "test:browser": "DESIGN_BROWSER_TESTS=1 node --import tsx --test test/*.test.ts",
+    "eval": "node --import tsx scripts/eval.mjs",
+    "sync": "node scripts/sync-content.mjs"
   }
 }
