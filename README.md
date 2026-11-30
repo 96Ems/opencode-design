@@ -28,7 +28,7 @@ only needs typography does not pay for colour and motion tokens.
 ## Install
 
 ```bash
-git clone <this repo> ~/src/opencode-design
+git clone https://github.com/96Ems/opencode-design ~/src/opencode-design
 cd ~/src/opencode-design && npm install
 ```
 
