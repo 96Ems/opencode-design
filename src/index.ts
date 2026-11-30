@@ -18,6 +18,11 @@ interface DesignPluginOptions {
   contextInjection?: boolean
 }
 
+/**
+ * Prompt bodies live in prompts/*.md so they can be edited without a rebuild;
+ * vendored OpenDesign content lives in content/ and is refreshed by
+ * scripts/sync-content.mjs.
+ */
 export default Plugin.define({
   id: "design",
   async setup(ctx) {
