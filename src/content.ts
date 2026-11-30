@@ -55,12 +55,13 @@ export function readCraft(section: string): string | undefined {
   return read(path)
 }
 
+/** Prompts are read fresh so a plugin reload picks up edits without a restart. */
 export function readDirections(): string {
-  return read(join(PLUGIN_ROOT, "prompts", "directions.md"))
+  return readFileSync(join(PLUGIN_ROOT, "prompts", "directions.md"), "utf8")
 }
 
 export function readCharter(): string {
-  return read(join(PLUGIN_ROOT, "prompts", "design-charter.md"))
+  return readFileSync(join(PLUGIN_ROOT, "prompts", "design-charter.md"), "utf8")
 }
 
 export function readSkill(id: string): { entry: SkillEntry; body: string } | undefined {
